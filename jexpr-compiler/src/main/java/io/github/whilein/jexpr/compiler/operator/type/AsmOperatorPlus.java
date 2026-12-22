@@ -58,8 +58,8 @@ public final class AsmOperatorPlus extends AbstractAsmBinaryOperator {
             final @NotNull StackLazyOperand left,
             final @NotNull StackLazyOperand right
     ) {
-        val leftType = left.getType();
-        val rightType = right.getType();
+        final var leftType = left.getType();
+        final var rightType = right.getType();
 
         if (isAnyString(leftType, rightType)) { // concat
             compiler.beginConcat();

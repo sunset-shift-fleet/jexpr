@@ -38,8 +38,8 @@ public abstract class AbstractAsmOperator<T extends Operator> implements AsmOper
 
     protected static Type getNumberType(final Type left, final Type right) {
         try {
-            val leftNumber = getNumberType(left);
-            val rightNumber = getNumberType(right);
+            final var leftNumber = getNumberType(left);
+            final var rightNumber = getNumberType(right);
 
             return TypeUtils.getPreferredNumber(leftNumber, rightNumber);
         } catch (final UnsupportedOperationException e) {
@@ -68,8 +68,8 @@ public abstract class AbstractAsmOperator<T extends Operator> implements AsmOper
 
     protected static Type getIntegralType(final @Nullable Type left, final @Nullable Type right) {
         try {
-            val leftNumber = getIntegralType(left);
-            val rightNumber = getIntegralType(right);
+            final var leftNumber = getIntegralType(left);
+            final var rightNumber = getIntegralType(right);
 
             return TypeUtils.getPreferredNumber(leftNumber, rightNumber);
         } catch (final UnsupportedOperationException e) {

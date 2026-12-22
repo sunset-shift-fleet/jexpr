@@ -105,7 +105,7 @@ public final class StringTokenParser extends AbstractSelectableTokenParser {
 
         state = STATE_CONTENT;
 
-        val unicodeCharacter = (char) unicode;
+        final var unicodeCharacter = (char) unicode;
 
         unicode = 0;
         unicodeRadix = 0;
@@ -115,7 +115,7 @@ public final class StringTokenParser extends AbstractSelectableTokenParser {
             return;
         } else if (Character.isLowSurrogate(unicodeCharacter)) {
             if (Character.isSurrogatePair(highSurrogate, unicodeCharacter)) {
-                val codePoint = Character.toCodePoint(highSurrogate, unicodeCharacter);
+                final var codePoint = Character.toCodePoint(highSurrogate, unicodeCharacter);
                 highSurrogate = 0;
 
                 put(new String(Character.toChars(codePoint)).getBytes(StandardCharsets.UTF_8));
@@ -218,7 +218,7 @@ public final class StringTokenParser extends AbstractSelectableTokenParser {
     }
 
     private void addUnicode(final int ch) {
-        val digit = Character.digit((char) ch, unicodeRadix);
+        final var digit = Character.digit((char) ch, unicodeRadix);
 
         if (digit < 0) {
             completeUnicode(ch);
@@ -244,7 +244,7 @@ public final class StringTokenParser extends AbstractSelectableTokenParser {
     private void put(final byte[] bytes) {
         flushHighSurrogate();
 
-        for (val b : bytes) {
+        for (var b : bytes) {
             buffer.put(b);
         }
     }
@@ -256,7 +256,7 @@ public final class StringTokenParser extends AbstractSelectableTokenParser {
 
     private void flushHighSurrogate() {
         if (highSurrogate != 0) {
-            for (val b : getBytes(highSurrogate)) {
+            for (var b : getBytes(highSurrogate)) {
                 buffer.put(b);
             }
 

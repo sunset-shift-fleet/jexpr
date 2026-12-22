@@ -38,7 +38,7 @@ public final class AsmOperatorBitwiseComplement extends AbstractAsmUnaryOperator
 
     @Override
     public @NotNull Type getOutputType(final @Nullable Type value) {
-        val integralType = getIntegralType(value);
+        final var integralType = getIntegralType(value);
         return integralType.getSort() == Type.LONG ? integralType : Type.INT_TYPE;
     }
 
@@ -47,7 +47,7 @@ public final class AsmOperatorBitwiseComplement extends AbstractAsmUnaryOperator
                         final @NotNull StackLazyOperand value) {
         value.load();
 
-        val type = compiler.unbox(value.getType());
+        final var type = compiler.unbox(value.getType());
 
         switch (type.getSort()) {
             case Type.BYTE:

@@ -58,7 +58,7 @@ public final class AsmMethodCompiler extends MethodVisitor {
             throw new IllegalStateException("Cannot add " + type + " to concatenation, because concat = false");
         }
 
-        val descriptor = type == null || (!TypeUtils.isPrimitive(type) && !type.equals(TypeUtils.STRING_TYPE))
+        final var descriptor = type == null || (!TypeUtils.isPrimitive(type) && !type.equals(TypeUtils.STRING_TYPE))
                 ? "(Ljava/lang/Object;)Ljava/lang/StringBuilder;"
                 : "(" + type.getDescriptor() + ")Ljava/lang/StringBuilder;";
 
@@ -106,7 +106,7 @@ public final class AsmMethodCompiler extends MethodVisitor {
             throw new IllegalStateException("Unable to unbox not primitive type");
         }
 
-        val wrapper = TypeUtils.getWrapper(type);
+        final var wrapper = TypeUtils.getWrapper(type);
 
         mv.visitMethodInsn(
                 INVOKESTATIC, wrapper.getInternalName(), "valueOf",
@@ -122,9 +122,9 @@ public final class AsmMethodCompiler extends MethodVisitor {
             return type;
         }
 
-        val method = getWrapperToPrimitiveMethod(type);
+        final var method = getWrapperToPrimitiveMethod(type);
 
-        val unboxType = TypeUtils.getPrimitive(type);
+        final var unboxType = TypeUtils.getPrimitive(type);
 
         mv.visitMethodInsn(
                 INVOKEVIRTUAL, type.getInternalName(), method,
@@ -264,8 +264,8 @@ public final class AsmMethodCompiler extends MethodVisitor {
             }
         } else if (!TypeUtils.isPrimitive(from) && !TypeUtils.isPrimitive(to)) {
             try {
-                val fromClass = cl.loadClass(from.getClassName());
-                val toClass = cl.loadClass(to.getClassName());
+                final var fromClass = cl.loadClass(from.getClassName());
+                final var toClass = cl.loadClass(to.getClassName());
 
                 if (toClass.isAssignableFrom(fromClass)) {
                     return;

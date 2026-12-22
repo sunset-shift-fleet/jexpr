@@ -42,7 +42,7 @@ public abstract class AbstractAsmBinaryOperator
         Type leftType = left.getType(), rightType = right.getType();
         assert leftType != null && rightType != null;
 
-        val type = TypeUtils.getPreferredNumber(leftType, rightType);
+        final var type = TypeUtils.getPreferredNumber(leftType, rightType);
 
         left.load();
         leftType = compiler.unbox(left.getType());

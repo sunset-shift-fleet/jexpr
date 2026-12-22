@@ -48,9 +48,9 @@ public class SimpleOperatorRegistry<T extends Operator>
 
     @Override
     protected void onUnregister(T item) {
-        val firstCharacter = firstCharacter(item);
+        final var firstCharacter = firstCharacter(item);
 
-        val operators = firstCharacterOperatorMap.get(firstCharacter);
+        final var operators = firstCharacterOperatorMap.get(firstCharacter);
 
         if (operators != null) {
             operators.remove(item.getValue(), item);
@@ -72,7 +72,7 @@ public class SimpleOperatorRegistry<T extends Operator>
 
     @Override
     public @NotNull OperatorMatcher<T> matchOperator(final int ch) {
-        val operators = firstCharacterOperatorMap.get(ch);
+        final var operators = firstCharacterOperatorMap.get(ch);
 
         if (operators == null) {
             throw new IllegalStateException("No matchers for " + (char) ch);

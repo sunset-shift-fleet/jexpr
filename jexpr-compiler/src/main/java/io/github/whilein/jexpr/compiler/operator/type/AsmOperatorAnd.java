@@ -52,7 +52,7 @@ public final class AsmOperatorAnd extends AbstractAsmBinaryOperator {
         left.load();
         compiler.unbox(left.getType());
 
-        val label = new Label();
+        final var label = new Label();
         compiler.visitJumpInsn(Opcodes.IFEQ, label);
 
         right.load();
@@ -61,7 +61,7 @@ public final class AsmOperatorAnd extends AbstractAsmBinaryOperator {
         compiler.visitJumpInsn(Opcodes.IFEQ, label);
         compiler.visitInsn(Opcodes.ICONST_1);
 
-        val endLabel = new Label();
+        final var endLabel = new Label();
         compiler.visitJumpInsn(Opcodes.GOTO, endLabel);
 
         compiler.visitLabel(label);

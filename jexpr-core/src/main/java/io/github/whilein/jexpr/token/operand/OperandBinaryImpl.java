@@ -49,10 +49,10 @@ final class OperandBinaryImpl extends OperandBase implements OperandBinary {
 
     @Override
     public void print(final @NotNull StringBuilder out) {
-        val presence = operator.getPresence();
+        final var presence = operator.getPresence();
 
-        if (leftMember instanceof OperandBinary
-                && ((OperandBinary) leftMember).getOperator().getPresence() <= presence) {
+        if (leftMember instanceof OperandBinary binary
+                && binary.getOperator().getPresence() <= presence) {
             out.append('(');
             leftMember.print(out);
             out.append(')');
@@ -62,8 +62,8 @@ final class OperandBinaryImpl extends OperandBase implements OperandBinary {
 
         out.append(' ').append(operator.getValue()).append(' ');
 
-        if (rightMember instanceof OperandBinary
-                && ((OperandBinary) rightMember).getOperator().getPresence() <= presence) {
+        if (rightMember instanceof OperandBinary binary1
+                && binary1.getOperator().getPresence() <= presence) {
             out.append('(');
             rightMember.print(out);
             out.append(')');
@@ -74,10 +74,9 @@ final class OperandBinaryImpl extends OperandBase implements OperandBinary {
 
     @Override
     public @NotNull Operand solve(final @NotNull OperandVariableResolver resolver) {
-        val solvedLeft = leftMember.solve(resolver);
+        final var solvedLeft = leftMember.solve(resolver);
 
-        if (operator instanceof BinaryLazyOperator) {
-            val lazyOperator = (BinaryLazyOperator) operator;
+        if (operator instanceof BinaryLazyOperator lazyOperator) {
 
             if (solvedLeft.isPredicable(lazyOperator)) {
                 return solvedLeft.getPredictedResult(lazyOperator);

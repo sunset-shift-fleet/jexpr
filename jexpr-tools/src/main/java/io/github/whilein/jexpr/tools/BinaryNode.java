@@ -48,8 +48,8 @@ public class BinaryNode implements Node {
 
     @Override
     public double getHeight() {
-        val leftGap = left.getY() - operator.getY();
-        val rightGap = right.getY() - operator.getY();
+        final var leftGap = left.getY() - operator.getY();
+        final var rightGap = right.getY() - operator.getY();
         // в идеале они должны быть одинаковы, но всё же...
 
         return Math.max(leftGap + left.getHeight(), rightGap + right.getHeight()) + operator.getSurfaceHeight();
@@ -81,11 +81,11 @@ public class BinaryNode implements Node {
 
     @Override
     public int add(@NotNull Graph graph) {
-        val operatorNode = graph.addNode(operator.getX(), operator.getY(), operator.getWidth(), operator.getHeight(),
+        final var operatorNode = graph.addNode(operator.getX(), operator.getY(), operator.getWidth(), operator.getHeight(),
                 operator.getLabel(), operator.getColor());
 
-        val leftNode = left.add(graph);
-        val rightNode = right.add(graph);
+        final var leftNode = left.add(graph);
+        final var rightNode = right.add(graph);
 
         graph.addEdge(operatorNode, leftNode);
         graph.addEdge(operatorNode, rightNode);

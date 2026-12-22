@@ -22,7 +22,10 @@ import io.github.whilein.jexpr.compiler.operand.TypedOperandVariable;
 import io.github.whilein.jexpr.compiler.operand.TypedOperandVisitor;
 import io.github.whilein.jexpr.compiler.operator.AsmBinaryOperator;
 import io.github.whilein.jexpr.compiler.operator.AsmUnaryOperator;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.jetbrains.annotations.NotNull;
@@ -107,7 +110,7 @@ public final class SimpleOperandCompiler implements OperandCompiler, TypedOperan
     }
 
     private void compile0(final OperandOrigin origin, final TypedOperand operand) {
-        val actualOrigin = this.actualOrigin;
+        final var actualOrigin = this.actualOrigin;
 
         this.actualOrigin = origin;
 

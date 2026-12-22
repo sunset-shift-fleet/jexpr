@@ -202,7 +202,7 @@ public final class NumberTokenParser extends AbstractTokenParser implements Sele
 
     private boolean tryEnding(final int ch) {
         if (isRealRadix()) {
-            val realEnding = getRealEnding(ch);
+            final var realEnding = getRealEnding(ch);
 
             if (realEnding != TYPE_INT) {
                 setReal(realEnding);
@@ -302,7 +302,7 @@ public final class NumberTokenParser extends AbstractTokenParser implements Sele
             if (state == STATE_DETERMINE_RADIX_1) {
                 number = Operands.constantInt(0);
             } else {
-                val text = buffer.getString();
+                final var text = buffer.getString();
                 buffer.reset();
 
                 try {

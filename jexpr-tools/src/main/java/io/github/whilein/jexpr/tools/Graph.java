@@ -50,16 +50,16 @@ public final class Graph {
     int idCounter;
 
     public static Graph create() {
-        val document = DF.createDocument();
+        final var document = DF.createDocument();
 
-        val root = createSection("xgml");
+        final var root = createSection("xgml");
 
         addAttribute(root, "Creator", "jexpr-tools", "String");
         addAttribute(root, "Version", "2.18", "String");
 
         document.add(root);
 
-        val graph = createSection("graph");
+        final var graph = createSection("graph");
         addAttribute(graph, "hierarchic", 1, "int");
         addAttribute(graph, "directed", 1, "int");
         addAttribute(graph, "label", "", "String");
@@ -71,13 +71,13 @@ public final class Graph {
 
     public int addNode(final double x, final double y, final double w, final double h,
                        final String label, final int color) {
-        val id = idCounter++;
+        final var id = idCounter++;
 
-        val node = createSection("node");
+        final var node = createSection("node");
         addAttribute(node, "id", id, "int");
         addAttribute(node, "label", label, "String");
 
-        val graphics = createSection("graphics");
+        final var graphics = createSection("graphics");
         addAttribute(graphics, "x", x, "double");
         addAttribute(graphics, "y", y, "double");
         addAttribute(graphics, "w", w, "double");
@@ -95,11 +95,11 @@ public final class Graph {
     }
 
     public void addEdge(final int source, final int target) {
-        val edge = createSection("edge");
+        final var edge = createSection("edge");
         addAttribute(edge, "source", source, "int");
         addAttribute(edge, "target", target, "int");
 
-        val graphics = createSection("graphics");
+        final var graphics = createSection("graphics");
         addAttribute(graphics, "fill", color(0), "String");
         addAttribute(graphics, "targetArrow", "standard", "String");
 
@@ -109,7 +109,7 @@ public final class Graph {
     }
 
     private static Element createSection(final String name) {
-        val root = DF.createElement("section");
+        final var root = DF.createElement("section");
         root.setAttributes(Collections.singletonList(DF.createAttribute(root, "name", name)));
 
         return root;
@@ -125,7 +125,7 @@ public final class Graph {
             final Object value,
             final String type
     ) {
-        val attribute = element.addElement("attribute");
+        final var attribute = element.addElement("attribute");
         attribute.setAttributes(Arrays.asList(
                 DF.createAttribute(attribute, "key", key),
                 DF.createAttribute(attribute, "type", type)
@@ -134,11 +134,11 @@ public final class Graph {
     }
 
     public void save(final Path location) throws IOException {
-        val format = OutputFormat.createPrettyPrint();
+        final var format = OutputFormat.createPrettyPrint();
         format.setIndentSize(4);
         format.setEncoding("UTF-8");
 
-        try (val bw = Files.newBufferedWriter(location)) {
+        try (final var bw = Files.newBufferedWriter(location)) {
             new XMLWriter(bw, format).write(document);
         }
     }

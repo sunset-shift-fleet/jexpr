@@ -69,7 +69,7 @@ public abstract class AbstractJexpr implements Jexpr {
     }
 
     private <E extends Throwable> Operand parse(final In<E> in) throws E {
-        val parser = getOperandParser();
+        final var parser = getOperandParser();
 
         try {
             int n;

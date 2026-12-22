@@ -50,8 +50,8 @@ public final class AsmOperatorNegate extends AbstractAsmUnaryOperator {
         value.load();
         compiler.unbox(value.getType());
 
-        val falseLabel = new Label();
-        val endLabel = new Label();
+        final var falseLabel = new Label();
+        final var endLabel = new Label();
         compiler.visitJumpInsn(Opcodes.IFNE, falseLabel);
         compiler.visitInsn(Opcodes.ICONST_1);
         compiler.visitJumpInsn(Opcodes.GOTO, endLabel);

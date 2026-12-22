@@ -46,13 +46,13 @@ public class SimpleToTypedOperandMapper implements ToTypedOperandMapper {
 
     @Override
     public TypedOperand mapUnary(@NotNull OperandVariable left, @NotNull UnaryOperator op) {
-        val asmOperator = unaryOperatorRegistry.get(op.getClass());
+        final var asmOperator = unaryOperatorRegistry.get(op.getClass());
 
         if (asmOperator == null) {
             throw new IllegalArgumentException("Got unknown unary operator: " + op);
         }
 
-        val typedMember = left.apply(this);
+        final var typedMember = left.apply(this);
 
         return TypedOperands.unary(
                 (TypedOperandVariable) typedMember,
@@ -63,14 +63,14 @@ public class SimpleToTypedOperandMapper implements ToTypedOperandMapper {
 
     @Override
     public TypedOperand mapBinary(@NotNull Operand left, @NotNull Operand right, @NotNull BinaryOperator op) {
-        val asmOperator = binaryOperatorRegistry.get(op.getClass());
+        final var asmOperator = binaryOperatorRegistry.get(op.getClass());
 
         if (asmOperator == null) {
             throw new IllegalArgumentException("Got unknown binary operator: " + op);
         }
 
-        val typedLeft = left.apply(this);
-        val typedRight = right.apply(this);
+        final var typedLeft = left.apply(this);
+        final var typedRight = right.apply(this);
 
         return TypedOperands.binary(
                 typedLeft,

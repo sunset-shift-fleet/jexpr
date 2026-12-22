@@ -46,7 +46,7 @@ public final class AsmOperatorUnaryMinus extends AbstractAsmUnaryOperator {
                         final @NotNull StackLazyOperand value) {
         value.load();
 
-        val type = compiler.unbox(value.getType());
+        final var type = compiler.unbox(value.getType());
         compiler.visitInsn(type.getOpcode(Opcodes.INEG));
     }
 

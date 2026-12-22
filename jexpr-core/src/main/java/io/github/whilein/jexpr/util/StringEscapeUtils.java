@@ -30,7 +30,7 @@ public class StringEscapeUtils {
 
     public void escape(final @NotNull String string, final @NotNull StringBuilder out, final int quote) {
         for (int i = 0, j = string.length(); i < j; i++) {
-            val ch = string.charAt(i);
+            final var ch = string.charAt(i);
 
             switch (ch) {
                 case '\n':

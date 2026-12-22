@@ -34,7 +34,7 @@ public abstract class AbstractRegistry<I extends RegistryItem<V>, V> implements 
 
     @Override
     public void unregisterAll() {
-        val itemIterator = map.values().iterator();
+        final var itemIterator = map.values().iterator();
 
         while (itemIterator.hasNext()) {
             onUnregister(itemIterator.next());
@@ -51,7 +51,7 @@ public abstract class AbstractRegistry<I extends RegistryItem<V>, V> implements 
 
     @Override
     public void register(@NotNull I item) {
-        val oldItem = map.put(item.getValue(), item);
+        final var oldItem = map.put(item.getValue(), item);
 
         if (oldItem != null) {
             onUnregister(oldItem);
@@ -69,7 +69,7 @@ public abstract class AbstractRegistry<I extends RegistryItem<V>, V> implements 
 
     @Override
     public @Nullable I unregister(@NotNull V value) {
-        val item = map.remove(value);
+        final var item = map.remove(value);
 
         if (item != null) {
             onUnregister(item);

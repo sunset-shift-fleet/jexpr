@@ -48,7 +48,7 @@ public final class SimpleLocalMap implements LocalMap {
 
     @Override
     public @NotNull Local get(final @NotNull String name) {
-        val local = localMap.get(name);
+        final var local = localMap.get(name);
 
         if (local == null) {
             throw new IllegalArgumentException("Unknown reference: " + name);
