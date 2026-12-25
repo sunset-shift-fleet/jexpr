@@ -95,7 +95,7 @@ public abstract class AbstractOperandParser extends AbstractTokenParser
 
     @Override
     public void visitOperand(final @NotNull Operand operand) {
-        val binaryOperator = this.binaryOperator;
+        final var binaryOperator = this.binaryOperator;
 
         if (previousOperand != null) {
             if (binaryOperator == null) {
@@ -127,13 +127,13 @@ public abstract class AbstractOperandParser extends AbstractTokenParser
 
             operatorStack.removeFirst();
 
-            if (operator instanceof BinaryOperator) {
-                val right = operandStack.pop();
-                val left = operandStack.pop();
+            if (operator instanceof BinaryOperator binaryOperator1) {
+                final var right = operandStack.pop();
+                final var left = operandStack.pop();
 
-                addMember(left.apply(right, (BinaryOperator) operator));
-            } else if (operator instanceof UnaryOperator) {
-                addMember(operandStack.pop().apply((UnaryOperator) operator));
+                addMember(left.apply(right, binaryOperator1));
+            } else if (operator instanceof UnaryOperator unaryOperator) {
+                addMember(operandStack.pop().apply(unaryOperator));
             }
         }
     }
@@ -174,7 +174,7 @@ public abstract class AbstractOperandParser extends AbstractTokenParser
     }
 
     private SelectableTokenParser initActiveParser(final int ch) {
-        for (val parser : parsers) {
+        for (var parser : parsers) {
             if (parser.shouldSelect(ch, previousOperand, previousOperator)) {
                 return parser;
             }
@@ -209,7 +209,7 @@ public abstract class AbstractOperandParser extends AbstractTokenParser
     @Override
     public @NotNull Operand doFinal() {
         try {
-            val activeParser = this.activeParser;
+            final var activeParser = this.activeParser;
 
             if (activeParser != null) {
                 activeParser.doFinal(this);

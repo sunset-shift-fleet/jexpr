@@ -67,9 +67,9 @@ public final class ReferenceTokenParser extends AbstractSelectableTokenParser {
     @Override
     public void doFinal(final @NotNull TokenVisitor tokenVisitor) {
         try {
-            val reference = buffer.getString();
+            final var reference = buffer.getString();
 
-            val keyword = keywordRegistry.get(reference);
+            final var keyword = keywordRegistry.get(reference);
 
             tokenVisitor.visitOperand(keyword == null
                     ? Operands.reference(reference)

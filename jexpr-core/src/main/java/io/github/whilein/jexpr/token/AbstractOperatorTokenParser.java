@@ -71,7 +71,7 @@ public abstract class AbstractOperatorTokenParser<T extends Operator>
     @Override
     public void doFinal(final @NotNull TokenVisitor tokenVisitor) throws SyntaxException {
         try {
-            val result = operatorMatcher.getMatchedResult();
+            final var result = operatorMatcher.getMatchedResult();
 
             if (result == null) {
                 throw invalidSyntax("Unknown operator got, do you mean: " + operatorMatcher.getProbablyResults().stream()

@@ -45,11 +45,11 @@ public final class DefaultJexpr extends AbstractJexpr {
     }
 
     public static @NotNull Jexpr create() {
-        val buffer = new ByteArrayOutput(8192);
+        final var buffer = new ByteArrayOutput(8192);
 
-        val binaryOperatorRegistry = new DefaultBinaryOperatorRegistry();
-        val unaryOperatorRegistry = new DefaultUnaryOperatorRegistry();
-        val keywordRegistry = new DefaultKeywordRegistry();
+        final var binaryOperatorRegistry = new DefaultBinaryOperatorRegistry();
+        final var unaryOperatorRegistry = new DefaultUnaryOperatorRegistry();
+        final var keywordRegistry = new DefaultKeywordRegistry();
 
         return new DefaultJexpr(binaryOperatorRegistry, unaryOperatorRegistry, keywordRegistry, Arrays.asList(
                 new NumberTokenParser(buffer),

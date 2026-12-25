@@ -43,13 +43,13 @@ public class GraphMapper implements OperandMapper<Node> {
 
     @Override
     public Node mapUnary(@NotNull OperandVariable left, @NotNull UnaryOperator op) {
-        val x = this.x;
-        val y = this.y;
+        final var x = this.x;
+        final var y = this.y;
 
-        val node = new ValueNode(x, y, OPERATOR_WIDTH, 20, String.valueOf(op), OPERATOR_COLOR);
+        final var node = new ValueNode(x, y, OPERATOR_WIDTH, 20, String.valueOf(op), OPERATOR_COLOR);
 
         loc(x, y + 50);
-        val value = left.apply(this);
+        final var value = left.apply(this);
 
         loc(x, y);
 
@@ -58,17 +58,17 @@ public class GraphMapper implements OperandMapper<Node> {
 
     @Override
     public Node mapBinary(@NotNull Operand left, @NotNull Operand right, @NotNull BinaryOperator op) {
-        val x = this.x;
-        val y = this.y;
+        final var x = this.x;
+        final var y = this.y;
 
-        val operator = new ValueNode(x, y, OPERATOR_WIDTH, 20, String.valueOf(op), OPERATOR_COLOR);
+        final var operator = new ValueNode(x, y, OPERATOR_WIDTH, 20, String.valueOf(op), OPERATOR_COLOR);
 
         loc(x - BRANCH_GAP, y + 50);
-        val leftNode = left.apply(this);
+        final var leftNode = left.apply(this);
         leftNode.moveX(-leftNode.getWidth() / 2);
 
         loc(x + BRANCH_GAP, y + 50);
-        val rightNode = right.apply(this);
+        final var rightNode = right.apply(this);
         rightNode.moveX(rightNode.getWidth() / 2);
 
         loc(x, y);

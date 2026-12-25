@@ -40,7 +40,7 @@ abstract class OperandDelegate<T> extends OperandBase {
         if (obj == this) return true;
         if (obj == null || obj.getClass() != this.getClass()) return false;
 
-        val that = (OperandDelegate<?>) obj;
+        final var that = (OperandDelegate<?>) obj;
         return delegatedValue.equals(that.delegatedValue);
     }
 

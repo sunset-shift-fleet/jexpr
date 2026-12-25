@@ -57,7 +57,7 @@ public final class NavigableMapOperatorMatcher<T extends Operator> implements Op
 
     @Override
     public boolean hasNext(final int ch) {
-        for (val operator : operatorMap.keySet()) {
+        for (var operator : operatorMap.keySet()) {
             if (position < operator.length() && operator.charAt(position) == ch) {
                 return true;
             }
@@ -73,7 +73,7 @@ public final class NavigableMapOperatorMatcher<T extends Operator> implements Op
 
     @Override
     public @Nullable T getMatchedResult() {
-        val operator = operatorMap.firstEntry().getValue();
+        final var operator = operatorMap.firstEntry().getValue();
 
         return operator.getValue().length() != position ? null : operator;
     }

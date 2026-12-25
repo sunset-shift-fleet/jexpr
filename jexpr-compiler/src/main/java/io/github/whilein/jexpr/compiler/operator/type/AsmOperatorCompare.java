@@ -70,10 +70,10 @@ public final class AsmOperatorCompare extends AbstractAsmBinaryOperator {
             final @NotNull StackLazyOperand left,
             final @NotNull StackLazyOperand right
     ) {
-        val type = compileNumber(compiler, left, right);
+        final var type = compileNumber(compiler, left, right);
 
-        val label = new Label();
-        val endLabel = new Label();
+        final var label = new Label();
+        final var endLabel = new Label();
 
         switch (type.getSort()) {
             case Type.BYTE:

@@ -43,17 +43,17 @@ public class DefaultJexprCompiler extends AbstractJexprCompiler {
     }
 
     public static @NotNull JexprCompiler create() {
-        val binaryOperatorRegistry = new DefaultAsmBinaryOperatorRegistry();
-        val unaryOperatorRegistry = new DefaultAsmUnaryOperatorRegistry();
+        final var binaryOperatorRegistry = new DefaultAsmBinaryOperatorRegistry();
+        final var unaryOperatorRegistry = new DefaultAsmUnaryOperatorRegistry();
 
-        val toTypedOperandFactory = new SimpleToTypedOperandMapperFactory(
+        final var toTypedOperandFactory = new SimpleToTypedOperandMapperFactory(
                 binaryOperatorRegistry,
                 unaryOperatorRegistry
         );
 
-        val operandCompilerFactory = new SimpleOperandCompilerFactory();
+        final var operandCompilerFactory = new SimpleOperandCompilerFactory();
 
-        val operandInterfaceImplementorFactory = new SimpleOperandInterfaceImplementorFactory(
+        final var operandInterfaceImplementorFactory = new SimpleOperandInterfaceImplementorFactory(
                 toTypedOperandFactory,
                 operandCompilerFactory
         );

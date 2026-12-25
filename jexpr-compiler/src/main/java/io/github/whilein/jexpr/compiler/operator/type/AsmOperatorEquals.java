@@ -113,16 +113,16 @@ public final class AsmOperatorEquals extends AbstractAsmBinaryOperator {
                 ? TypeUtils.getPreferredNumber(leftType, rightType)
                 : null;
 
-        val primitive = leftPrimitive || rightPrimitive;
+        final var primitive = leftPrimitive || rightPrimitive;
 
         prepare(compiler, left, primitive, castType);
         prepare(compiler, right, primitive, castType);
 
-        val endLabel = new Label();
-        val falseLabel = new Label();
+        final var endLabel = new Label();
+        final var falseLabel = new Label();
 
         if (primitive) {
-            val outputType = castType == null ? Type.BOOLEAN_TYPE : castType;
+            final var outputType = castType == null ? Type.BOOLEAN_TYPE : castType;
 
             switch (outputType.getSort()) {
                 case Type.BOOLEAN:

@@ -61,7 +61,7 @@ public final class ByteArrayOutput {
     }
 
     public void put(final int value) {
-        val position = this.position++;
+        final var position = this.position++;
 
         if (position >= array.length) {
             array = Arrays.copyOf(array, array.length * 2);

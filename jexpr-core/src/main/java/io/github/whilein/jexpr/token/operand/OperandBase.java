@@ -26,7 +26,7 @@ abstract class OperandBase implements Operand {
 
     @Override
     public String toString() {
-        val result = new StringBuilder();
+        final var result = new StringBuilder();
         print(result);
         return result.toString();
     }

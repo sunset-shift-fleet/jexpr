@@ -61,10 +61,10 @@ public class UnaryNode implements Node {
 
     @Override
     public int add(@NotNull Graph graph) {
-        val operatorNode = graph.addNode(operator.getX(), operator.getY(), operator.getWidth(), operator.getHeight(),
+        final var operatorNode = graph.addNode(operator.getX(), operator.getY(), operator.getWidth(), operator.getHeight(),
                 operator.getLabel(), operator.getColor());
 
-        val unaryNode = node.add(graph);
+        final var unaryNode = node.add(graph);
 
         graph.addEdge(operatorNode, unaryNode);
 

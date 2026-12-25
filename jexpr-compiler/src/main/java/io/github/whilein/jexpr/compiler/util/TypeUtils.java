@@ -116,11 +116,11 @@ public class TypeUtils {
     }
 
     public @NotNull Type getPreferredNumber(final @NotNull Type left, final @NotNull Type right) {
-        val normLeft = getPrimitive(left);
-        val normRight = getPrimitive(right);
+        final var normLeft = getPrimitive(left);
+        final var normRight = getPrimitive(right);
 
-        val leftSort = normLeft.getSort();
-        val rightSort = normRight.getSort();
+        final var leftSort = normLeft.getSort();
+        final var rightSort = normRight.getSort();
 
         switch (leftSort) {
             case Type.DOUBLE:
@@ -151,12 +151,12 @@ public class TypeUtils {
     }
 
     public boolean isPrimitiveNumber(final @NotNull Type type) {
-        val sort = type.getSort();
+        final var sort = type.getSort();
         return sort >= Type.CHAR && sort <= Type.DOUBLE;
     }
 
     public boolean isPrimitive(final @NotNull Type type) {
-        val sort = type.getSort();
+        final var sort = type.getSort();
         return sort >= Type.BOOLEAN && sort <= Type.DOUBLE;
     }
 

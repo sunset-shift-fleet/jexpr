@@ -61,7 +61,7 @@ public final class ByteArrayInput {
     }
 
     public int next() {
-        val position = this.position++;
+        final var position = this.position++;
 
         if (position >= length) {
             throw new ArrayIndexOutOfBoundsException();

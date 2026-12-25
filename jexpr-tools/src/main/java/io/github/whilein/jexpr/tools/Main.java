@@ -25,7 +25,7 @@ import lombok.val;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -36,21 +36,21 @@ import java.util.Scanner;
 public class Main {
 
     public void main(final String[] args) throws IOException {
-        val jexpr = DefaultJexpr.create();
+        final var jexpr = DefaultJexpr.create();
         Operand expression = jexpr.parse(args[0]);
 
-        val solvedMap = new HashMap<String, Operand>();
-        val in = new Scanner(System.in);
+        final var solvedMap = new HashMap<String, Operand>();
+        final var in = new Scanner(System.in);
 
-        val graph = Graph.create();
-        val graphMapper = new GraphMapper();
+        final var graph = Graph.create();
+        final var graphMapper = new GraphMapper();
 
         double y = 0;
 
         while (true) {
             graphMapper.loc(0, y);
 
-            val tree = expression.apply(graphMapper);
+            final var tree = expression.apply(graphMapper);
 
             tree.add(graph);
 
@@ -85,7 +85,7 @@ public class Main {
             y += tree.getHeight() + 100;
         }
 
-        graph.save(Paths.get("graph.xgml"));
+        graph.save(Path.of("graph.xgml"));
     }
 
 }

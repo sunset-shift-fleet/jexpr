@@ -31,7 +31,7 @@ public abstract class AbstractTokenParser implements TokenParser {
     protected abstract void writeSyntaxReport(Map<String, Object> map);
 
     private String createSyntaxReport() {
-        val map = new LinkedHashMap<String, Object>();
+        final var map = new LinkedHashMap<String, Object>();
 
         writeSyntaxReport(map);
 

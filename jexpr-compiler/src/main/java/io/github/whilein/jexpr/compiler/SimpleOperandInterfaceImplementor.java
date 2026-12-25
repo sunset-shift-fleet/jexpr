@@ -62,7 +62,7 @@ public final class SimpleOperandInterfaceImplementor<T> implements OperandInterf
             final ToTypedOperandMapperFactory toTypedOperandMapperFactory,
             final OperandCompilerFactory operandCompilerFactory
     ) {
-        val abstractMethod = getAbstractMethod(interfaceType);
+        final var abstractMethod = getAbstractMethod(interfaceType);
 
         this.toTypedOperandMapperFactory = toTypedOperandMapperFactory;
         this.operandCompilerFactory = operandCompilerFactory;
@@ -86,7 +86,7 @@ public final class SimpleOperandInterfaceImplementor<T> implements OperandInterf
 
         Method abstractMethod = null;
 
-        for (val method : type.getMethods()) {
+        for (var method : type.getMethods()) {
             if (Modifier.isAbstract(method.getModifiers())) {
                 if (abstractMethod != null) {
                     throw new IllegalStateException("Type " + type.getName()
@@ -128,7 +128,7 @@ public final class SimpleOperandInterfaceImplementor<T> implements OperandInterf
             final @NotNull String name,
             final @NotNull Class<?> type
     ) {
-        val parameter = parameters[index];
+        final var parameter = parameters[index];
         parameter.setType(type);
         parameter.setName(name);
         return this;
@@ -151,20 +151,20 @@ public final class SimpleOperandInterfaceImplementor<T> implements OperandInterf
 
     @Override
     public <U extends T> @NotNull U compile(final @NotNull Operand operand) {
-        val interfaceType = Type.getType(this.interfaceType);
-        val interfaceTypeName = interfaceType.getInternalName();
-        val typeName = "io/github/whilein/jexpr/compiler/generated/ExpressionImplementation_" + this.interfaceType.getSimpleName();
+        final var interfaceType = Type.getType(this.interfaceType);
+        final var interfaceTypeName = interfaceType.getInternalName();
+        final var typeName = "io/github/whilein/jexpr/compiler/generated/ExpressionImplementation_" + this.interfaceType.getSimpleName();
 
-        val classLoader = new OpenClassLoader(this.classLoader);
+        final var classLoader = new OpenClassLoader(this.classLoader);
 
-        val cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+        final var cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
 
         cw.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC | Opcodes.ACC_SYNTHETIC,
                 typeName, null,
                 "java/lang/Object", new String[]{interfaceTypeName});
 
         { // empty constructor
-            val mv = cw.visitMethod(Opcodes.ACC_PUBLIC, "<init>", "()V",
+            final var mv = cw.visitMethod(Opcodes.ACC_PUBLIC, "<init>", "()V",
                     null, null);
             mv.visitVarInsn(Opcodes.ALOAD, 0);
             mv.visitMethodInsn(Opcodes.INVOKESPECIAL, "java/lang/Object", "<init>",
@@ -174,24 +174,24 @@ public final class SimpleOperandInterfaceImplementor<T> implements OperandInterf
             mv.visitEnd();
         }
 
-        val descriptor = getDescriptor();
-        val originalDescriptor = getOriginalDescriptor();
+        final var descriptor = getDescriptor();
+        final var originalDescriptor = getOriginalDescriptor();
 
         if (!descriptor.equals(originalDescriptor)) {
             { // bridge
-                val mv = cw.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_BRIDGE,
+                final var mv = cw.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_BRIDGE,
                         abstractMethod.getName(), originalDescriptor, null, null);
 
-                val compiler = new AsmMethodCompiler(mv);
+                final var compiler = new AsmMethodCompiler(mv);
                 compiler.visitVarInsn(Opcodes.ALOAD, 0);
 
                 int index = 1;
 
-                for (val parameter : parameters) {
+                for (var parameter : parameters) {
                     compiler.visitVarInsn(Opcodes.ALOAD, index++);
 
-                    val from = parameter.getOriginalAsmType();
-                    val to = parameter.getAsmType();
+                    final var from = parameter.getOriginalAsmType();
+                    final var to = parameter.getAsmType();
 
                     compiler.migrateType(classLoader, from, to);
                 }
@@ -199,7 +199,7 @@ public final class SimpleOperandInterfaceImplementor<T> implements OperandInterf
                 compiler.visitMethodInsn(Opcodes.INVOKEVIRTUAL, typeName, abstractMethod.getName(),
                         descriptor, false);
 
-                val originalReturnType = Type.getType(abstractMethod.getReturnType());
+                final var originalReturnType = Type.getType(abstractMethod.getReturnType());
 
                 compiler.migrateType(Type.getType(returnType), originalReturnType);
 
@@ -211,28 +211,28 @@ public final class SimpleOperandInterfaceImplementor<T> implements OperandInterf
         }
 
         { // abstract method implementation
-            val mv = cw.visitMethod(Opcodes.ACC_PUBLIC, abstractMethod.getName(),
+            final var mv = cw.visitMethod(Opcodes.ACC_PUBLIC, abstractMethod.getName(),
                     descriptor, null, null);
 
-            val compiler = new AsmMethodCompiler(mv);
+            final var compiler = new AsmMethodCompiler(mv);
 
-            val localMap = SimpleLocalMap.create();
+            final var localMap = SimpleLocalMap.create();
 
             int local = 1;
 
-            for (val parameter : parameters) {
-                val parameterType = parameter.getAsmType();
+            for (var parameter : parameters) {
+                final var parameterType = parameter.getAsmType();
 
                 localMap.add(parameter.getName(), local, parameterType);
                 local += parameterType.getSize();
             }
 
-            val typedOperand = operand.apply(toTypedOperandMapperFactory.create(localMap));
+            final var typedOperand = operand.apply(toTypedOperandMapperFactory.create(localMap));
 
-            val expressionCompiler = operandCompilerFactory.create(mv);
+            final var expressionCompiler = operandCompilerFactory.create(mv);
             expressionCompiler.compile(typedOperand);
 
-            val returnType = Type.getType(this.returnType);
+            final var returnType = Type.getType(this.returnType);
 
             if (typedOperand.getType() != null) {
                 compiler.migrateType(classLoader, typedOperand.getType(), returnType);
